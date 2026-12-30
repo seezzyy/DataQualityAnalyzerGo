@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package analyzer.v1;
+
+option go_package = "data-quality-analyzer-go/proto/analyzer/v1;analyzerv1";
+
+service AnalyzerService {
+    rpc Analyze(AnalyzeRequest) returns (AnalyzeResponse);
+}
+
+message AnalyzeRequest {
+    bytes csv_data = 1;
+}
+
+message AnalyzeResponse {
+    int64 rows = 1;
+    int64 columns = 2;
+    map<string, int64> missing = 3;
+    int64 duplicates = 4;
+    map<string, int64> outliers = 5;
+}
